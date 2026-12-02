@@ -10,7 +10,7 @@ Where is the business growing, which customer segments bring in the most revenue
 
 ## Dataset
 
-- Source: [ADD DATASET NAME AND LINK HERE]
+- Source: public global fashion retail dataset from Kaggle (2 years of data, 2023–2024, 6 CSV files)
 - Tables: transactions, customers, products, stores, employees, discounts
 - Size: 6,416,827 transaction rows (about 6.4 million)
 - The raw data is not in this repo because the files are too large for GitHub.
@@ -47,7 +47,6 @@ Every page can be filtered by calendar year, country, category and payment metho
 |---|---|---|
 | ![Sales](Screenshots/01-sales.png) | ![Profit](Screenshots/02-profit.png) | ![Units](Screenshots/03-units.png) |
 
-Video walkthrough: [ADD YOUTUBE OR LINKEDIN LINK]
 
 ## How to open this project
 

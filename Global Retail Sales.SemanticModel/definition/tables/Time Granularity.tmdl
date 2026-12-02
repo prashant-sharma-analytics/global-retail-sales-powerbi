@@ -1,0 +1,48 @@
+table 'Time Granularity'
+	lineageTag: 5c60fbab-c73d-4367-9340-7b2a06b80a76
+
+	column 'Time Granularity'
+		lineageTag: a20bd8b2-4084-415c-beb5-5771c1d21148
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Time Granularity Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Time Granularity Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Granularity Fields'
+		isHidden
+		lineageTag: e0c5aa02-ad38-4bcc-9a6b-432819f74ec9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Time Granularity Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Granularity Order'
+		isHidden
+		formatString: 0
+		lineageTag: 2dd98a46-cc72-415b-a9b8-0cedce328983
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Granularity' = calculated
+		mode: import
+		source =
+				{
+				    ("Quarter", NAMEOF('Calendar'[Quarter]), 0),
+				    ("Month Name", NAMEOF('Calendar'[Month Name]), 1)
+				}
+
+	annotation PBI_Id = f7a5fbdf1d214ac6a11c6d496417d335
+

@@ -1,0 +1,58 @@
+table 'products (2)'
+	lineageTag: f34e421c-0a15-462a-82d0-037cc2490bb6
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 92e1ac4a-f76a-4374-ace8-592351cae412
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: d84c910a-9077-44be-ae4f-8dc4ec272e2c
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		lineageTag: 53ebc85e-87ca-469e-8517-2f7f469151d2
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Cost'
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 7fa754c4-f8c4-4208-80bb-f26bfdf867f6
+		summarizeBy: none
+		sourceColumn: Production Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition 'products (2)' = m
+		mode: import
+		source =
+				let
+				    Source = products,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Description PT", "Description DE", "Description FR", "Description ES", "Description EN", "Description ZH"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","","N/A",Replacer.ReplaceValue,{"Color"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","NA",Replacer.ReplaceValue,{"Sizes"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value1", each true),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows",{"Sizes", "Color"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns1",{{"Production Cost", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

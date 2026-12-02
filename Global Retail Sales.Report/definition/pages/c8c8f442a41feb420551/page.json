@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c8c8f442a41feb420551",
+  "displayName": "Sales",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "f3960749bfedbbd1261b",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "visualInteractions": [
+    {
+      "source": "6841163c11d071a58cdc",
+      "target": "33f1b867ede5103eb4cb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6841163c11d071a58cdc",
+      "target": "76c18df30cf6ed481e39",
+      "type": "NoFilter"
+    }
+  ]
+}

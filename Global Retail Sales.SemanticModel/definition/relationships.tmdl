@@ -1,0 +1,36 @@
+relationship AutoDetected_55c3b12d-ac43-4d4c-8aab-44f2dd0cbb14
+	fromColumn: 'Fact Sales'.'Store ID'
+	toColumn: stores.'Store ID'
+
+relationship AutoDetected_bd5ec7c6-ed4f-48d7-9a44-b3fac7a4f0bf
+	fromColumn: 'Fact Sales'.'Transaction Type ID'
+	toColumn: 'Transaction ID'.'Transaction Type ID'
+
+relationship AutoDetected_e278238b-653b-433b-840f-3f9b99572f3f
+	fromColumn: 'Fact Sales'.'Currency ID'
+	toColumn: Currencies.Currencies
+
+relationship AutoDetected_570507a3-0709-41b3-ac03-00bbecae356a
+	fromColumn: 'Fact Sales'.'Payment method ID'
+	toColumn: 'Payment Methods'.'Payment method ID'
+
+relationship AutoDetected_2d7b0502-e84c-4fbd-a998-f21aa1b12739
+	fromColumn: 'Fact Sales'.'Customer ID'
+	toColumn: 'Customer Region'.'Customer ID'
+
+relationship AutoDetected_da5c749c-eee0-42dd-8e85-fabfadaccef4
+	fromColumn: 'Fact Sales'.'Product ID'
+	toColumn: 'products (2)'.'Product ID'
+
+relationship AutoDetected_64e8b59a-134a-473c-b6ab-36dd0c94c415
+	fromColumn: 'Fact Sales'.'Employee ID'
+	toColumn: employees.'Employee ID'
+
+relationship AutoDetected_38ed219b-35ec-4396-a04c-0e982e89c034
+	fromColumn: 'Customer Region'.'Country ID'
+	toColumn: Country.'Country ID'
+
+relationship 06d59ad4-4c70-8088-1583-2a7576acfe5d
+	fromColumn: 'Fact Sales'.Date
+	toColumn: Calendar.Date
+

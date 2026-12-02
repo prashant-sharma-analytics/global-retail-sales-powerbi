@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["customers","products","transactions","discounts","employees","stores","Country","Customer Region","products (2)","Fact Sales","Transaction ID","Currencies","Payment Methods","Workdate","Query2"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table stores
+ref table 'Fact Sales'
+ref table 'Transaction ID'
+ref table Currencies
+ref table 'Payment Methods'
+ref table employees
+ref table Country
+ref table 'Customer Region'
+ref table 'products (2)'
+ref table Calendar
+ref table 'Time Granularity'
+
+ref cultureInfo en-IN
+

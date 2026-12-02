@@ -1,0 +1,72 @@
+table Currencies
+	lineageTag: e97d381f-e3b8-4051-8b44-ce1aeef1e584
+
+	/// row by row sum of line total multiplied with respective currency conversion ( use of SUMX, as there are multiple currencies ) 
+	measure 'Net Revenue' =
+			
+			[Gross Revenue (USD)] - [Total Returns in USD]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 1cb4674e-ca01-4fce-a08d-f66a12b8148a
+
+	column Currency
+		dataType: string
+		lineageTag: 952156e2-374b-4c04-b33a-a0d10c904b2d
+		summarizeBy: none
+		sourceColumn: Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currencies
+		dataType: int64
+		formatString: 0
+		lineageTag: 5da54514-bd26-45aa-a783-34b76caeecfc
+		summarizeBy: none
+		sourceColumn: Currencies
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Conversion'
+		dataType: double
+		lineageTag: 1dbf43f7-0e5e-430c-bc75-44cd5d41586e
+		summarizeBy: none
+		sourceColumn: Currency Conversion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Currencies = m
+		mode: import
+		source =
+				let
+				    Source = transactions,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Currency"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Duplicates", "Custom", each if [Currency] = "USD" then 1 else if [Currency] = "EUR" then 2 else if [Currency] = "CNY" then 3 else 4),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Conditional Column",{{"Custom", "Currency ID"}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Renamed Columns", "Currency", "Currency - Copy"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"Currency - Copy", "Currency Conversion"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","USD","1",Replacer.ReplaceText,{"Currency Conversion"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","CNY","0.14",Replacer.ReplaceText,{"Currency Conversion"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","EUR","1.08",Replacer.ReplaceText,{"Currency Conversion"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","GBP","1.29",Replacer.ReplaceText,{"Currency Conversion"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value3",{{"Currency Conversion", type number}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type",{"Currency ID", "Currency", "Currency Conversion"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Reordered Columns",{{"Currency ID", "Currencies"}})
+				in
+				    #"Renamed Columns2"
+
+	changedProperty = IsHidden
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

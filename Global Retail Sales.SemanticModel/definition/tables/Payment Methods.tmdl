@@ -1,0 +1,42 @@
+table 'Payment Methods'
+	lineageTag: c6dfb5e8-5af7-4d06-8a7d-11b29c7e61d4
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 63ef26ce-9277-423c-bfdc-a6f48224c11a
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment method ID'
+		dataType: string
+		lineageTag: bcbbb23b-d5f2-462c-b414-c20eb572654a
+		summarizeBy: none
+		sourceColumn: Payment method ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Payment Methods' = m
+		mode: import
+		source =
+				let
+				    Source = transactions,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Payment Method"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Duplicates", "Payment method ID", each if [Payment Method] = "Cash" then 1 else 2)
+				in
+				    #"Added Conditional Column"
+
+	changedProperty = IsHidden
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

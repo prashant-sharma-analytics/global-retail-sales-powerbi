@@ -1,0 +1,53 @@
+table employees
+	lineageTag: 30a2702f-1460-481b-99b1-6e4f2ff06879
+
+	column 'Employee ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c2ce1cef-2a6e-4a06-a690-f04345c1f8f3
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a82fa77-bd65-4c53-ae43-05445ce9ac93
+		summarizeBy: none
+		sourceColumn: Store ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 665deef9-c9f1-4700-8ae8-1345467e2854
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: f3d4a2bc-d5f4-42cd-80dc-e7747d634cde
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	partition employees = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\employees.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Employee ID", Int64.Type}, {"Store ID", Int64.Type}, {"Name", type text}, {"Position", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

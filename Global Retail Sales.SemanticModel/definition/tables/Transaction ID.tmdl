@@ -1,0 +1,51 @@
+table 'Transaction ID'
+	lineageTag: 8c16b9b6-d0a8-4127-a81a-a3aa7453eda5
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: fd7c39b2-b0ca-47b4-bd20-ffbd57cb706f
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d0ce4c11-b1c2-44bc-8c16-f6a99ec04c10
+		summarizeBy: none
+		sourceColumn: Transaction Type ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Transaction ID' = m
+		mode: import
+		source =
+				let
+				    Source = transactions,
+				    #"Replaced Value" = Table.ReplaceValue(Source,"","N/A",Replacer.ReplaceValue,{"Color"}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Replaced Value", {{"Date", type text}}, "en-IN"), "Date", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Date.1", "Date.2"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Date.1", type date}, {"Date.2", type time}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Date.1", "Date"}, {"Date.2", "Time"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"Time"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Columns1","","N/A",Replacer.ReplaceValue,{"Size"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value1",{"SKU", "Currency Symbol"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each true),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Transaction Type"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Duplicates",{"Transaction Type"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Other Columns", "Transaction ID", each if [Transaction Type] = "Sale" then 1 else 2),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Transaction ID", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Transaction ID", "Transaction Type ID"}})
+				in
+				    #"Renamed Columns1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

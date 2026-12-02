@@ -1,0 +1,91 @@
+expression products =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\products.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product ID", Int64.Type}, {"Category", type text}, {"Sub Category", type text}, {"Description PT", type text}, {"Description DE", type text}, {"Description FR", type text}, {"Description ES", type text}, {"Description EN", type text}, {"Description ZH", type text}, {"Color", type text}, {"Sizes", type text}, {"Production Cost", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: 3a18d824-2ed0-466c-93d4-e403f3f5cc24
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression transactions =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\transactions.csv"),[Delimiter=",", Columns=19, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Invoice ID", type text}, {"Line", Int64.Type}, {"Customer ID", Int64.Type}, {"Product ID", Int64.Type}, {"Size", type text}, {"Color", type text}, {"Unit Price", type number}, {"Quantity", Int64.Type}, {"Date", type datetime}, {"Discount", type number}, {"Line Total", type number}, {"Store ID", Int64.Type}, {"Employee ID", Int64.Type}, {"Currency", type text}, {"Currency Symbol", type text}, {"SKU", type text}, {"Transaction Type", type text}, {"Payment Method", type text}, {"Invoice Total", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: f9967648-ac84-4755-ae46-6515f337b7f1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression customers =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\customers.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer ID", Int64.Type}, {"Name", type text}, {"Email", type text}, {"Telephone", type text}, {"City", type text}, {"Country", type text}, {"Gender", type text}, {"Date Of Birth", type date}, {"Job Title", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 506003b7-54df-45db-a93f-3c4cfd458e07
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression discounts =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\discounts.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Start", type date}, {"End", type date}, {"Discont", type number}, {"Description", type text}, {"Category", type text}, {"Sub Category", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 85625a42-18de-4aa6-a4c6-645464eb67fd
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Query2 = List.Dates(#date(2023,1,1),365 * 4,#duration(1,0,0,0))
+	lineageTag: 5329da65-1bf5-47f6-a1e5-2d0455b4badd
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = List
+
+expression Workdate = ```
+		let
+		    // Define the start and end dates
+		    StartDate = #date(2023, 1, 1),
+		    EndDate = #date(2025, 12, 31),
+		    
+		    // Generate a list of dates from StartDate to EndDate
+		    DateList = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+		    
+		    // Convert the list into a table
+		    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+		    
+		    // Add additional date-related columns
+		    AddYear = Table.AddColumn(DateTable, "Year", each Date.Year([Date]), Int64.Type),
+		    AddMonth = Table.AddColumn(AddYear, "Month", each Date.Month([Date]), Int64.Type),
+		    AddDay = Table.AddColumn(AddMonth, "Day", each Date.Day([Date]), Int64.Type),
+		    AddMonthName = Table.AddColumn(AddDay, "Month Name", each Date.ToText([Date], "MMMM"), type text),
+		    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each "Q" & Number.ToText(Date.QuarterOfYear([Date])), type text),
+		    AddWeekday = Table.AddColumn(AddQuarter, "Weekday", each Date.DayOfWeek([Date]) + 1, Int64.Type),
+		    AddWeekdayName = Table.AddColumn(AddWeekday, "Weekday Name", each Date.ToText([Date], "dddd"), type text),
+		    AddIsWeekend = Table.AddColumn(AddWeekdayName, "Is Weekend", each if Date.DayOfWeek([Date]) >= 5 then true else false, type logical),
+		    #"Changed Type" = Table.TransformColumnTypes(AddIsWeekend,{{"Date", type datetime}}),
+		    #"Extracted Date" = Table.TransformColumns(#"Changed Type",{{"Date", DateTime.Date, type date}})
+		in
+		    #"Extracted Date"
+		```
+	lineageTag: 9f2d0541-b441-4d47-899b-3d650d7b0a3e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

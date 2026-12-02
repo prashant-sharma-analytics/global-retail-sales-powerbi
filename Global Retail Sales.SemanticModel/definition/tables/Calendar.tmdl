@@ -1,0 +1,322 @@
+table Calendar
+	lineageTag: 23df32c1-778c-4df1-8e2d-118fe40461b9
+
+	measure 'Avg Return Value per Order' =
+			
+			DIVIDE([Total Returns USD (Invoice Corrected)], [Total Return Orders])
+		lineageTag: a2864e8b-fb28-4625-930d-ed383fff837c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Masculine Revenue' = ```
+			
+			    CALCULATE(
+			        [Net Revenue],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Masculine"
+			        )
+			    )
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3e7bb3a0-3c9e-41b5-b50d-80d32c0c435b
+
+	measure 'Feminine Revenue' = ```
+			
+			    CALCULATE(
+			        [Net Revenue],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Feminine"
+			        )
+			    )
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c310d641-5c8a-438a-93e9-d6ce4966008a
+
+	measure 'Children Revenue' = ```
+			
+			    CALCULATE(
+			        [Net Revenue],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Children"
+			        )
+			    )
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8c3f0767-898e-41ed-a5f6-0d362d393f9b
+
+	measure '% Masculine Revenue' = ```
+			
+			    DIVIDE(
+			        [Masculine Revenue],
+			        [Net Revenue]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 7d4350be-5bbe-4ea2-a775-fc2f45ab3c45
+
+	measure '% Feminine Revenue' = ```
+			
+			    DIVIDE(
+			        [Feminine Revenue],
+			        [Net Revenue]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: c2026e7f-120c-4aac-ba92-922589053b5d
+
+	measure '% Children Revenue' = ```
+			
+			    DIVIDE(
+			        [Children Revenue],
+			        [Net Revenue]
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e2e9998f-2ca9-456f-981a-ba1f14c81b8f
+
+	measure R:Mas = 1.0 - [% Masculine Revenue]
+		formatString: 0%;-0%;0%
+		lineageTag: 8daeb357-9c02-4264-8f38-8f74fdbe5ed2
+
+	measure R:Fem = 1.0 - [% Feminine Revenue]
+		formatString: 0%;-0%;0%
+		lineageTag: 36b7465f-e719-4a2c-8ce4-c5536bd27894
+
+	measure R:Chi = 1.0 - [% Children Revenue]
+		formatString: 0%;-0%;0%
+		lineageTag: dd0313fc-4093-4a65-b7e3-b239a2ab8dac
+
+	measure 'Net Revenue 2023' = CALCULATE([Net Revenue], 'Calendar'[Calendar Year] = "2023")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a624a0f5-c2f7-4a24-a031-b5f63f3b7343
+
+	measure 'Sales PY'
+		lineageTag: e6c7ea7e-d8f9-4f4a-b562-8cd39bbd550a
+
+	measure 'Net RProfit 2023' = CALCULATE([Net Profit], 'Calendar'[Calendar Year] = "2023")
+		lineageTag: 2b953280-4ebf-42b0-8ad4-81833fee5103
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Masculine Profit' = ```
+			
+			    CALCULATE(
+			        [Net Profit],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Masculine"
+			        )
+			    )
+			```
+		lineageTag: c3a7ae23-86d3-44ae-8d4d-1405ef6326f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Feminine Profit' = ```
+			
+			    CALCULATE(
+			        [Net Profit],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Feminine"
+			        )
+			    )
+			```
+		lineageTag: 4ef8ff99-13d9-45a5-8ca6-798b2d82fe1d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Children Profit' = ```
+			
+			    CALCULATE(
+			        [Net Profit],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Children"
+			        )
+			    )
+			```
+		lineageTag: 36390bea-d4b4-445a-9aae-af5e4f9422c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Children profit' = ```
+			
+			    DIVIDE(
+			        [Children Profit],
+			        [Net Profit]
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 31610168-b73a-48a4-bf56-f86f12c3e7d1
+
+	measure '% Feminine Profit' = ```
+			
+			    DIVIDE(
+			        [Feminine Profit],
+			        [Net Profit]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 0a4a7e0e-1be6-4f9e-986b-d324a4468787
+
+	measure '% Masculine Profit' = ```
+			
+			    DIVIDE(
+			        [Masculine Profit],
+			        [Net Profit]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: ce3b2755-73f7-47af-8833-a1f7448d5ec5
+
+	measure 'R:Mas Profit' = 1.0 - [% Masculine Profit]
+		lineageTag: db70bfd9-8d7f-4848-bb7e-79278ece755f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'R:Fem Profit' = 1.0 - [% Feminine Profit]
+		lineageTag: fd4a87b5-f4cb-488f-9a5c-7de966e19b6d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'R:Chi Profit' = 1.0 - [% Children profit]
+		lineageTag: 3a083fcc-fc5a-4291-ae68-d78fb6ebed81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Masculine Quantity' = ```
+			
+			    CALCULATE(
+			        [Sales Quantity],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Masculine"
+			        )
+			    )
+			```
+		formatString: 0
+		lineageTag: 0db1663d-a1c0-44b5-952b-1efb53fad7c8
+
+	measure 'Feminine Quantity' = ```
+			
+			    CALCULATE(
+			        [Sales Quantity],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Feminine"
+			        )
+			    )
+			```
+		formatString: 0
+		lineageTag: d7644d34-e9cc-4875-8a63-7a40691bf82d
+
+	measure 'Children Quantity' = ```
+			
+			    CALCULATE(
+			        [Sales Quantity],
+			        FILTER(
+			            'products (2)',
+			            'products (2)'[Category] = "Children"
+			        )
+			    )
+			```
+		formatString: 0
+		lineageTag: a1e33251-cd44-4c65-b18c-0b3d18a755d1
+
+	measure '% Feminine Quantity' = ```
+			
+			    DIVIDE(
+			        [Feminine Quantity],
+			        [Sales Quantity]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: b3480224-fa58-4ec7-9df8-9e6b40bd45ae
+
+	measure '% Masculine Quantity' = ```
+			
+			    DIVIDE(
+			        [Masculine Quantity],
+			        [Sales Quantity]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 91fb6831-6086-4690-9403-ca08f73e6573
+
+	measure '% Children Quantity' = ```
+			
+			    DIVIDE(
+			        [Children Quantity],
+			        [Sales Quantity]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 184eafeb-939e-4b61-93a6-37517b7e0abb
+
+	measure 'Sales Quantity 2023' = CALCULATE([Sales Quantity], 'Calendar'[Calendar Year] = "2023")
+		formatString: 0
+		lineageTag: 6c965241-7d2e-4335-8590-cffcee015c2e
+
+	column Date
+		formatString: Short Date
+		lineageTag: 9d7da20b-850c-406c-bba7-339f1c3f09aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Calendar Year' = YEAR('Calendar'[Date])
+		dataType: string
+		lineageTag: c06d6d92-5176-481c-81b7-0b5c5ea53ce8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: b999ec28-be45-48d0-b698-7a12db8f1bc4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = QUARTER('Calendar'[Date])
+		formatString: 0
+		lineageTag: dba520f6-c546-48a7-a9de-ff625d00fae3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('Calendar'[Date], "MMM")
+		lineageTag: 58725071-fcc7-498e-910d-0fa9890c7a2f
+		summarizeBy: none
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = FORMAT('Calendar'[Date], "YYYY - MMM")
+		lineageTag: a8cf39b1-b4ec-4593-81aa-50a895e1344c
+		summarizeBy: none
+		sortByColumn: MonthIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthIndex = YEAR('Calendar'[Date]) * 12 + MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 8d15078e-ab91-4848-bd41-8d0286aaae8b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2023, 1, 1), DATE(2025, 12, 31))
+
+	annotation PBI_Id = 222502efdac3437faef8cb171c880b7a
+

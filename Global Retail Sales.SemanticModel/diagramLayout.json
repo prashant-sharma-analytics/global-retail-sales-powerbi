@@ -1,0 +1,161 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 354.88030020565697,
+            "y": 3.3333333333333357
+          },
+          "nodeIndex": "stores",
+          "nodeLineageTag": "1483adac-9de9-478b-aef2-26a759238f8e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 767.41868923656784
+          },
+          "nodeIndex": "Transaction ID",
+          "nodeLineageTag": "8c16b9b6-d0a8-4127-a81a-a3aa7453eda5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 49.248811735359254,
+            "y": 0
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "254f1faf-76e1-4462-a91b-1de89620459f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 883.341490409968,
+            "y": 216.14627936887109
+          },
+          "nodeIndex": "employees",
+          "nodeLineageTag": "30a2702f-1460-481b-99b1-6e4f2ff06879",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 876.37318662969415,
+            "y": 798.30497619792141
+          },
+          "nodeIndex": "products (2)",
+          "nodeLineageTag": "f34e421c-0a15-462a-82d0-037cc2490bb6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1271.0375787056214,
+            "y": 411.48958461669974
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 231.90399328573289
+          },
+          "nodeIndex": "Customer Region",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 128
+        },
+        {
+          "location": {
+            "x": 1555.0375787056214,
+            "y": 469.96263016636965
+          },
+          "nodeIndex": "Time Granularity",
+          "nodeLineageTag": "5c60fbab-c73d-4367-9340-7b2a06b80a76",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.84291296310118,
+            "y": 280.81282570687807
+          },
+          "nodeIndex": "Fact Sales",
+          "size": {
+            "height": 464.40990954457965,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 589.583345364615,
+            "y": 894.97916923339949
+          },
+          "nodeIndex": "Currencies",
+          "size": {
+            "height": 196.94609109933981,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 328.76562636828146,
+            "y": 715.07083805594471
+          },
+          "nodeIndex": "Payment Methods",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 75.421244585246555,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

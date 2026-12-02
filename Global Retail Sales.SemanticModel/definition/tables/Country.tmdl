@@ -1,0 +1,52 @@
+table Country
+	lineageTag: 254f1faf-76e1-4462-a91b-1de89620459f
+
+	measure 'Gross Revenue by Country (USD)' =
+			
+			CALCULATE(
+			    [Gross Revenue (USD)],
+			    TREATAS(VALUES('Country'[Country ID]), 'Customer Region'[Country ID])
+			)
+		lineageTag: a819d10f-6aa3-41a2-a4b3-d97abf1263e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: b3060ecd-5f85-4a9c-8f47-63c465701792
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eccd254-1c5f-496a-b094-c97cf4d26123
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = customers,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Name", "Email", "Telephone"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Country"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Duplicates","ä¸­å›½","China",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Deutschland","Germany",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","EspaÃ±a","Spain",Replacer.ReplaceText,{"Country"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Replaced Value2",{"Customer ID", "Gender", "Date Of Birth", "Job Title"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Columns1", "Country ID", each if [Country] = "United States" then 1 else if [Country] = "China" then 2 else if [Country] = "Germany" then 3 else if [Country] = "United Kingdom" then 4 else if [Country] = "France" then 5 else if [Country] = "Spain" then 6 else 7),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Added Conditional Column",{"City"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns2",{{"Country ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

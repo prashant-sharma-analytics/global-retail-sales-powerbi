@@ -1,0 +1,90 @@
+table stores
+	lineageTag: 1483adac-9de9-478b-aef2-26a759238f8e
+
+	column 'Store ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: edc9d063-14e4-49df-bb6f-e7a50aa49367
+		summarizeBy: none
+		sourceColumn: Store ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: e2e56d69-de09-48f5-ab38-0aa085fb9ac6
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f9a2c094-2ba7-4127-8da2-aeccb9c3b92b
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Name'
+		dataType: string
+		lineageTag: 8779e2d7-0b4a-4210-86b1-119a26af6687
+		summarizeBy: none
+		sourceColumn: Store Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Employees'
+		dataType: int64
+		formatString: 0
+		lineageTag: 61d00574-1f22-4902-86fd-e26ecae9988d
+		summarizeBy: none
+		sourceColumn: Number of Employees
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ZIP Code'
+		dataType: string
+		lineageTag: a169463a-f839-4e74-bf8d-0823fc1b3caa
+		summarizeBy: none
+		sourceColumn: ZIP Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 82ad3e05-ddca-4a4a-895c-18a88e79f38a
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 4ecf2258-b270-4dea-b292-449771217f77
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\prash\Desktop\Linkedin - PL300\stores.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Store ID", Int64.Type}, {"Country", type text}, {"City", type text}, {"Store Name", type text}, {"Number of Employees", Int64.Type}, {"ZIP Code", type text}, {"Latitude", type number}, {"Longitude", type number}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","中国","China",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Deutschland","Germany",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","España","Spain",Replacer.ReplaceText,{"Country"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
